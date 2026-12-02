@@ -1,13 +1,9 @@
----
-version: 1.4.20260917
-last-updated: 2026-09-17
-title: Changelog
-description: Release history for tg-notify
----
-
 # Changelog
 
-All notable changes to this project are documented here.
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/),
+and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 Releases use the date-build scheme:
 
@@ -16,7 +12,70 @@ Releases use the date-build scheme:
 - `vMAJOR.MINOR.YYYYMMDD`: stable release; no suffix, supersedes the
   prereleases of that date.
 
-## v1.4.20260917
+## [Unreleased]
+
+### Security
+
+- GO-2026-6859 / CVE-2026-97054: HTTP/1 server crash due to a
+  `MaxBytesReader` header race in `net/http`. Fixed by raising the
+  minimum Go to 1.27.4 (the fix first shipped in Go 1.26.11 and
+  1.27.4, both released 2026-11-10).
+- The Go 1.24 standard library that the previous floor allowed is out
+  of support and carried a backlog of advisories that `govulncheck`
+  v1.10.0 reported as reachable from this module (25 under go1.24.13,
+  0 under go1.27.4). The floor raise clears all of them:
+  - `net/http`: GO-2026-6613 / CVE-2026-94439, GO-2026-6605 /
+    CVE-2026-56866, GO-2026-6089 / CVE-2026-56853.
+  - `crypto/tls`: GO-2026-6607 / CVE-2026-97031, GO-2026-6090 /
+    CVE-2026-56862, GO-2026-5856 / CVE-2026-42505, GO-2026-4870 /
+    CVE-2026-32283.
+  - `crypto/x509`: GO-2026-6809 / CVE-2026-111943, GO-2026-5037 /
+    CVE-2026-27145, GO-2026-4947 / CVE-2026-32280, GO-2026-4946 /
+    CVE-2026-32281.
+  - `net/textproto`: GO-2026-6608 / CVE-2026-94440, GO-2026-5039 /
+    CVE-2026-42507.
+  - `net/url`: GO-2026-6218 / CVE-2026-56860, GO-2026-4601 /
+    CVE-2026-25679.
+  - `encoding/asn1`: GO-2026-5972 / CVE-2026-33818.
+  - `net`: GO-2026-4971 / CVE-2026-39836.
+  - `golang.org/x/net` code bundled into the standard library:
+    GO-2026-6617 / CVE-2026-97032, GO-2026-6612 / CVE-2026-78663,
+    GO-2026-6611 / CVE-2026-78669, GO-2026-6610 / CVE-2026-78660,
+    GO-2026-6603 / CVE-2026-78659, GO-2026-5026 / CVE-2026-39821,
+    GO-2026-4918 / CVE-2026-33814.
+- `golang.org/x/net` bumped from v0.46.0 to v0.63.0, which includes
+  the fixes for 15 module-level advisories present in v0.46.0:
+  GO-2026-4918, GO-2026-5025, GO-2026-5026, GO-2026-5027,
+  GO-2026-5028, GO-2026-5029, GO-2026-5030, GO-2026-5942,
+  GO-2026-6603, GO-2026-6610, GO-2026-6611, GO-2026-6612,
+  GO-2026-6617, GO-2026-6860, and GO-2026-6866 (all fixed in v0.62.0
+  or earlier). `govulncheck` did not report any of them as reachable
+  from this module (only `x/net/proxy` is imported), so this is
+  defense in depth.
+
+### Changed
+
+- **Breaking:** the minimum Go version is now 1.27.4 (`go 1.27.4` in
+  `go.mod`, previously `go 1.24.0`). Because `tg-notify` is also an
+  importable library, this applies to consumers too. To upgrade:
+  - Install Go 1.27.4 or newer, or keep the default
+    `GOTOOLCHAIN=auto` so the `go` command (Go 1.21 or newer)
+    downloads the required toolchain automatically. With
+    `GOTOOLCHAIN=local`, or a Go older than 1.21, the build fails
+    until the toolchain is updated.
+  - Importers get their own `go` directive raised to at least
+    `1.27.4` by `go get gitlab.com/lyoneel/tg-notify@<version>`
+    once a release including this change is tagged.
+  - Pipelines that build from source need a Go 1.27.4 image or
+    runner (`golang:1.27.4`). Prebuilt release binaries need no Go
+    toolchain.
+- GitLab CI and the e2e Docker images now use `golang:1.27.4` pinned
+  by multi-arch index digest instead of the floating `golang:1.24`,
+  and the e2e runtime image moved from `alpine:3.20` to `alpine:3.24`,
+  also pinned by digest.
+- `CONTRIBUTING.md` now states the Go 1.27.4 requirement.
+
+## [1.4.20260917] - 2026-09-17
 
 ### Changed
 
@@ -30,7 +89,7 @@ Releases use the date-build scheme:
   module path, so `go install ...@latest` failed with a module path
   mismatch; this release publishes the renamed path.
 
-## v1.3.20260916
+## [1.3.20260916] - 2026-09-16
 
 ### Added
 
@@ -61,7 +120,7 @@ Releases use the date-build scheme:
   `--no-retry`, `--retries`, and `--base-wait` keep their exact
   behavior and output.
 
-## v1.1.20260825
+## [1.1.20260825] - 2026-08-25
 
 ### Added
 
@@ -78,7 +137,7 @@ Releases use the date-build scheme:
 - Test coverage reporting on merge requests from the Go test Cobertura
   profile.
 
-## v1.0.20260825
+## [1.0.20260825] - 2026-08-25
 
 ### Added
 
@@ -135,7 +194,7 @@ Releases use the date-build scheme:
   `--whoami`, or `--offset` without `--discover-chat-id`) are rejected
   with an error instead of being silently ignored.
 
-## v1.0.20260820
+## [1.0.20260820] - 2026-08-20
 
 ### Added
 
@@ -158,7 +217,7 @@ Releases use the date-build scheme:
 - `-version` replaced by `-v`/`--version`; the old `-version` spelling
   is rejected.
 
-## v0.2.20260817-6
+## [0.2.20260817-6] - 2026-08-17
 
 ### Changed
 
@@ -166,7 +225,7 @@ Releases use the date-build scheme:
   `tg-notify "caption" -f shot.png`. It conflicts with `--caption` and
   `--message`, which are rejected with an error.
 
-## v0.2.20260817-5
+## [0.2.20260817-5] - 2026-08-17
 
 ### Added
 
@@ -176,7 +235,7 @@ Releases use the date-build scheme:
   `go install` and plain `go build` binaries report a version without
   any manual ldflags literal.
 
-## v0.2.20260817-4
+## [0.2.20260817-4] - 2026-08-17
 
 ### Changed
 
@@ -185,7 +244,7 @@ Releases use the date-build scheme:
   `go install gitlab.com/lyoneel/tg-notify-cli/cmd/tg-notify@latest`; no
   clone needed.
 
-## v0.2.20260817-3
+## [0.2.20260817-3] - 2026-08-17
 
 ### Changed
 
@@ -195,7 +254,7 @@ Releases use the date-build scheme:
 - README: rewritten opening paragraph describing what the tool is, and
   a new Installation section with `go install` first.
 
-## v0.2.20260817-2
+## [0.2.20260817-2] - 2026-08-17
 
 ### Changed
 
@@ -215,7 +274,7 @@ Releases use the date-build scheme:
 - Error output scrubs the bot token out of Bot API URLs, so a network
   error can no longer print the token.
 
-## v0.2.20260817-1
+## [0.2.20260817-1] - 2026-08-17
 
 ### Added
 
@@ -258,7 +317,7 @@ Releases use the date-build scheme:
 - The always-on debug logger that could leak the bot token is gone; no
   request/response logging remains.
 
-## v0.1.20260815-1
+## [0.1.20260815-1] - 2026-08-15
 
 ### Added
 
@@ -282,3 +341,9 @@ Releases use the date-build scheme:
 
 - send-msg.sh and send-msg.bat (replaced by the Makefile).
 - build/ly-bot-notify.exe stale committed binary.
+
+[Unreleased]: https://gitlab.com/lyoneel/tg-notify/-/compare/v1.4.20260917...HEAD
+[1.4.20260917]: https://gitlab.com/lyoneel/tg-notify/-/compare/v1.3.20260916...v1.4.20260917
+[1.3.20260916]: https://gitlab.com/lyoneel/tg-notify/-/compare/v1.1.20260825...v1.3.20260916
+[1.1.20260825]: https://gitlab.com/lyoneel/tg-notify/-/compare/v1.0.20260825...v1.1.20260825
+[1.0.20260825]: https://gitlab.com/lyoneel/tg-notify/-/tags/v1.0.20260825
