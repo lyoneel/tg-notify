@@ -74,6 +74,20 @@ Releases use the date-build scheme:
   and the e2e runtime image moved from `alpine:3.20` to `alpine:3.24`,
   also pinned by digest.
 - `CONTRIBUTING.md` now states the Go 1.27.4 requirement.
+- CI and supply-chain hardening, with no change to the library or CLI:
+  - The GitLab CI `release` job image moved from
+    `registry.gitlab.com/gitlab-org/cli:latest` to `v1.135.0`, pinned
+    by multi-arch index digest.
+  - The `build-test` job now also runs on tag pipelines, so release
+    tags are gated by the test job.
+  - The Makefile no longer installs `@latest` tools: `golangci-lint`
+    v2.15.0, `govulncheck` v1.10.0, and `deadcode` (`golang.org/x/tools`)
+    v0.53.0 are pinned in version variables, and the new `make tools`
+    target installs them.
+  - The e2e Compose images `ubuntu/squid` (squid 6.13) and
+    `serjs/go-socks5-proxy` are pinned by multi-arch index digest, and
+    the e2e runtime image moved from `alpine:3.24` to `alpine:3.25`,
+    pinned by digest.
 
 ## [1.4.20260917] - 2026-09-17
 
