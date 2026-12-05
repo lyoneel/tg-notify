@@ -12,7 +12,12 @@ GO     := go
 GOFMT  := gofmt
 GOLINT := golangci-lint
 
-.PHONY: help build release release-all _release run test test-race e2e-docker fmt vet lint audit vuln bench deadcode generate clean
+# Pinned tool versions (never @latest). Bump deliberately in a build(...) commit.
+GOLANGCI_LINT_VERSION := v2.15.0
+GOVULNCHECK_VERSION   := v1.10.0
+DEADCODE_VERSION      := v0.53.0
+
+.PHONY: help build release release-all _release run test test-race e2e-docker fmt vet lint audit vuln bench deadcode generate tools clean
 
 help: ## Show this help
 	@echo "$(NAME)"
@@ -71,7 +76,7 @@ vet: ## Run go vet
 	@$(GO) vet ./...
 
 lint: ## Run golangci-lint
-	@command -v $(GOLINT) > /dev/null 2>&1 || { echo "Install: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest"; exit 1; }
+	@command -v $(GOLINT) > /dev/null 2>&1 || { echo "Install the pinned version: make tools"; exit 1; }
 	@$(GOLINT) run ./...
 
 audit: test vet lint ## Run all quality checks; adds govulncheck when online
@@ -86,20 +91,27 @@ audit: test vet lint ## Run all quality checks; adds govulncheck when online
 	fi
 
 vuln: ## Check dependencies for vulnerabilities
-	@command -v govulncheck > /dev/null 2>&1 || { echo "Install: go install golang.org/x/vuln/cmd/govulncheck@latest"; exit 1; }
+	@command -v govulncheck > /dev/null 2>&1 || { echo "Install the pinned version: make tools"; exit 1; }
 	@govulncheck ./...
 
 bench: ## Run benchmarks (compare runs with benchstat)
 	@$(GO) test -run=^$ -bench=. -benchmem ./...
 
 deadcode: ## Report unreachable exported code
-	@command -v deadcode > /dev/null 2>&1 || { echo "Install: go install golang.org/x/tools/cmd/deadcode@latest"; exit 1; }
+	@command -v deadcode > /dev/null 2>&1 || { echo "Install the pinned version: make tools"; exit 1; }
 	@deadcode ./...
 
 # --- Codegen ---
 
 generate: ## Run go generate directives (stringer, protoc, ...)
 	@$(GO) generate ./...
+
+# --- Tools ---
+
+tools: ## Install the pinned lint, vuln, and deadcode tools
+	@$(GO) install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_LINT_VERSION)
+	@$(GO) install golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VERSION)
+	@$(GO) install golang.org/x/tools/cmd/deadcode@$(DEADCODE_VERSION)
 
 # --- Clean ---
 
