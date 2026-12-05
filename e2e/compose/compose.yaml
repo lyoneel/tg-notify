@@ -4,6 +4,15 @@ name: tg-notify-proxy-e2e
 # /etc/squid/squid.conf, access log at /var/log/squid/access.log) and
 # serjs/go-socks5-proxy:latest (auth via PROXY_USER/PROXY_PASSWORD),
 # 2026-08-25, during Task 5.7 of the proxy-e2e-testing plan.
+#
+# Both images are now pinned by multi-arch index digest (checked against
+# the Docker Hub registry on 2026-12-05). Bump the digests deliberately:
+# - ubuntu/squid: the `latest` tag is still the Ubuntu 24.04 build with
+#   squid 6.13 (image created 2025-11-24). Newer tags such as
+#   7.2-26.04 are chiselled rocks with a different entrypoint and config
+#   layout, so they are not drop-in replacements.
+# - serjs/go-socks5-proxy: `latest` is the `master` build of 2025-10-09
+#   (source revision 3c8d31b), two days newer than the v0.0.4 release.
 
 services:
   fakeapi:
@@ -14,14 +23,14 @@ services:
       - "8080"
 
   squid:
-    image: ubuntu/squid:latest
+    image: ubuntu/squid:latest@sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029
     volumes:
       - ./squid.conf:/etc/squid/squid.conf:ro
     expose:
       - "3128"
 
   socks5:
-    image: serjs/go-socks5-proxy:latest
+    image: serjs/go-socks5-proxy:latest@sha256:0af522996f402c03ecd985a87997158eabeb28935365e3a384df37eafcf740ea
     environment:
       PROXY_USER: proxyuser
       PROXY_PASSWORD: proxypass
