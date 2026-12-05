@@ -12,6 +12,9 @@ include:
 variables:
   SECRET_DETECTION_ENABLED: 'true'
   GO_IMAGE: golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
+  # GitLab CLI image for the release job: v1.135.0 (released 2026-12-03),
+  # pinned by multi-arch index digest. Bump tag and digest together.
+  GLAB_IMAGE: registry.gitlab.com/gitlab-org/cli:v1.135.0@sha256:66dd4726c935ff501ccb8d2b8aa87c88964fd5196e9b96e476c14f58952c9d2e
   PACKAGE_URL: ${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/tg-notify/${CI_COMMIT_TAG}
 
 stages:
@@ -64,7 +67,7 @@ build-release:
 
 release:
   stage: release
-  image: registry.gitlab.com/gitlab-org/cli:latest
+  image: $GLAB_IMAGE
   needs: [build-release]
   script:
     - echo "Publishing release $CI_COMMIT_TAG"
