@@ -63,3 +63,10 @@ $RECYCLE.BIN/
 *~
 .fuse*
 .nfs*
+
+# Planning and internal documents
+INTERNAL_*
+TODO*
+FIXME*
+OLD_*
+plans/
