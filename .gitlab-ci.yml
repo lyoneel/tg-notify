@@ -11,7 +11,7 @@ include:
 
 variables:
   SECRET_DETECTION_ENABLED: 'true'
-  GO_IMAGE: golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
+  GO_IMAGE: golang:1.27.5@sha256:6d027efad34ec364b07fab03a7e27202f8be911509c6145fd7c35cdc5f251f3c
   # GitLab CLI image for the release job: v1.135.0 (released 2026-12-03),
   # pinned by multi-arch index digest. Bump tag and digest together.
   GLAB_IMAGE: registry.gitlab.com/gitlab-org/cli:v1.135.0@sha256:66dd4726c935ff501ccb8d2b8aa87c88964fd5196e9b96e476c14f58952c9d2e

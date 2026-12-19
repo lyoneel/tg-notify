@@ -16,6 +16,26 @@ Releases use the date-build scheme:
 
 ### Security
 
+- GO-2026-7052 / CVE-2026-97047: excessive CPU usage in `ReverseProxy`
+  when forwarding many trailers (`net/http/httputil`). Reachable from
+  this module on Go 1.27.4. Fixed by raising the minimum Go to 1.27.5
+  (Go 1.27.5 and 1.26.12, released 2026-12-08). The same advisory also
+  affects `golang.org/x/net` before v0.64.0; `golang.org/x/net` is
+  bumped from v0.63.0 to v0.65.0.
+- GO-2026-7051 / CVE-2026-97044: excessive CPU consumption in IDNA
+  processing in `net/http`. Reachable from this module on Go 1.27.4.
+  Fixed by raising the minimum Go to 1.27.5. The same advisory also
+  affects `golang.org/x/net` before v0.64.0, covered by the bump to
+  v0.65.0.
+- GO-2026-7049 / CVE-2026-97053: HTTPS proxy HTTP/2 connection pooled
+  under the target authority in `net/http`. Reachable from this module
+  on Go 1.27.4. Fixed by raising the minimum Go to 1.27.5.
+- GO-2026-7038 / CVE-2026-97050: excessive memory consumption from
+  unused JSON errors while decoding in `encoding/json`. Reachable from
+  this module on Go 1.27.4. Fixed by raising the minimum Go to 1.27.5.
+- With Go 1.27.5 and `golang.org/x/net` v0.65.0, `govulncheck` v1.11.0
+  reports 0 vulnerabilities for this module.
+
 - GO-2026-6859 / CVE-2026-97054: HTTP/1 server crash due to a
   `MaxBytesReader` header race in `net/http`. Fixed by raising the
   minimum Go to 1.27.4 (the fix first shipped in Go 1.26.11 and
@@ -55,6 +75,18 @@ Releases use the date-build scheme:
 
 ### Changed
 
+- **Breaking:** the minimum Go version is now 1.27.5 (`go 1.27.5` in
+  `go.mod`, previously `go 1.27.4`). Because `tg-notify` is also an
+  importable library, this applies to consumers too. To upgrade,
+  install Go 1.27.5 or newer, or keep the default `GOTOOLCHAIN=auto`
+  so the `go` command downloads the required toolchain automatically.
+  With `GOTOOLCHAIN=local` on Go 1.27.4 or older, the build fails
+  until the toolchain is updated. `CONTRIBUTING.md` now states the
+  Go 1.27.5 requirement.
+- GitLab CI (`GO_IMAGE`) and the e2e Docker build stages now use
+  `golang:1.27.5` pinned by multi-arch index digest
+  (`sha256:6d027efad34ec364b07fab03a7e27202f8be911509c6145fd7c35cdc5f251f3c`)
+  instead of `golang:1.27.4`.
 - **Breaking:** the minimum Go version is now 1.27.4 (`go 1.27.4` in
   `go.mod`, previously `go 1.24.0`). Because `tg-notify` is also an
   importable library, this applies to consumers too. To upgrade:
