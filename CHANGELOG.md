@@ -87,6 +87,15 @@ Releases use the date-build scheme:
   `golang:1.27.5` pinned by multi-arch index digest
   (`sha256:6d027efad34ec364b07fab03a7e27202f8be911509c6145fd7c35cdc5f251f3c`)
   instead of `golang:1.27.4`.
+
+- The e2e runtime image `alpine:3.25` digest pin is refreshed from
+  `sha256:69447917...` (Alpine 3.25.0) to `sha256:deacde40...`
+  (Alpine 3.25.1).
+- The GitLab CI `release` job image moves from GitLab CLI `v1.135.0`
+  to `v1.140.0`, pinned by multi-arch index digest.
+- The Makefile's pinned tools are updated: `golangci-lint` v2.15.0 to
+  v2.16.0, `govulncheck` v1.10.0 to v1.11.0, and `deadcode`
+  (`golang.org/x/tools`) v0.53.0 to v0.54.0.
 - **Breaking:** the minimum Go version is now 1.27.4 (`go 1.27.4` in
   `go.mod`, previously `go 1.24.0`). Because `tg-notify` is also an
   importable library, this applies to consumers too. To upgrade:
