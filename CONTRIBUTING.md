@@ -8,7 +8,7 @@ and the workflow for getting changes merged.
 
 Requirements:
 
-- Go 1.27.4 or newer
+- Go 1.27.5 or newer
 - `make` (optional; all targets have plain `go` equivalents)
 
 Clone and build:

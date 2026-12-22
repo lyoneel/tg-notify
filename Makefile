@@ -13,9 +13,9 @@ GOFMT  := gofmt
 GOLINT := golangci-lint
 
 # Pinned tool versions (never @latest). Bump deliberately in a build(...) commit.
-GOLANGCI_LINT_VERSION := v2.15.0
-GOVULNCHECK_VERSION   := v1.10.0
-DEADCODE_VERSION      := v0.53.0
+GOLANGCI_LINT_VERSION := v2.16.0
+GOVULNCHECK_VERSION   := v1.11.0
+DEADCODE_VERSION      := v0.54.0
 
 .PHONY: help build release release-all _release run test test-race e2e-docker fmt vet lint audit vuln bench deadcode generate tools clean
 
